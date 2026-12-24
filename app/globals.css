@@ -119,6 +119,16 @@ a {
   display: block;
 }
 
+/* Faint drafting grid behind the home hero, faded out with a mask. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 10%, transparent 78%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

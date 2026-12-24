@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
 type Snapshot = Record<string, string | number>;
 type Keyframes = Record<string, Array<string | number>>;
@@ -13,6 +13,7 @@ export type BlurTextTrigger = 'view' | 'load' | 'hover' | 'click';
 
 type BlurTextProps = {
   text?: string;
+  as?: ElementType;
   delay?: number;
   className?: string;
   animateBy?: 'words' | 'letters';
@@ -213,6 +214,7 @@ const startPhase = (trigger: BlurTextTrigger): Phase =>
 
 const BlurText = ({
   text = '',
+  as: Tag = 'p',
   delay = 200,
   className = '',
   animateBy = 'words',
@@ -235,7 +237,7 @@ const BlurText = ({
   fromColor,
   focusOnHover = false
 }: BlurTextProps) => {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
   const firstPhase = useRef(phase).current;
   const [focusWord, setFocusWord] = useState(-1);
@@ -411,8 +413,8 @@ const BlurText = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <p
-        ref={ref}
+      <Tag
+        ref={ref as never}
         className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
         style={{ color }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
@@ -430,7 +432,7 @@ const BlurText = ({
             {indices.map(renderPiece)}
           </span>
         ))}
-      </p>
+      </Tag>
     </MotionConfig>
   );
 };
