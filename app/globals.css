@@ -151,6 +151,24 @@ a {
   );
 }
 
+/* Faint drafting grid behind the model ecosystem canvas. */
+.ecosystem-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 85% at 50% 50%,
+    #000 5%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 85% at 50% 50%,
+    #000 5%,
+    transparent 80%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
