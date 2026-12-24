@@ -9,6 +9,7 @@ interface RevealProps {
   delay?: number;
   duration?: number;
   distance?: number;
+  once?: boolean;
 }
 
 export function Reveal({
@@ -17,6 +18,7 @@ export function Reveal({
   delay = 0,
   duration = 0.6,
   distance = 24,
+  once = true,
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -26,7 +28,7 @@ export function Reveal({
       initial={shouldReduceMotion ? false : { opacity: 0, y: distance }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{
-        once: true,
+        once,
         amount: 0.2,
       }}
       transition={{
