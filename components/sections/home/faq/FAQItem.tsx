@@ -83,9 +83,9 @@ export function FAQItem({ item, index, open, onToggle }: FAQItemProps) {
           </span>
           <span
             aria-hidden="true"
-            className={`relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-8 sm:w-8 ${
+            className={`relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-8 sm:w-8 ${
               open
-                ? "border-brand/45 bg-brand-soft text-brand-ink"
+                ? "rotate-90 border-brand/45 bg-brand-soft text-brand-ink"
                 : "border-border text-muted group-hover:border-brand/50 group-hover:text-foreground"
             }`}
           >
@@ -99,16 +99,15 @@ export function FAQItem({ item, index, open, onToggle }: FAQItemProps) {
         </button>
       </h3>
 
+      {/* Answers stay in the DOM (and SSR HTML) even when collapsed. */}
       <motion.div
         id={panelId}
         role="region"
         aria-labelledby={triggerId}
+        aria-hidden={!open}
         inert={!open}
         initial={false}
-        animate={{
-          height: open ? "auto" : 0,
-          opacity: open ? 1 : 0,
-        }}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
         transition={{
           height: {
             duration: reduce ? 0 : 0.32,

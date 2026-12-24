@@ -4,9 +4,9 @@ import { Reveal } from "@/components/animations/reveal";
 // Edit hero copy here.
 export const HERO_COPY = {
   eyebrow: "THE INTELLIGENT WORKSPACE FOR BUILDERS",
-  heading: "From idea to working code.",
+  heading: "One AI workspace for research, writing and code.",
   description:
-    "Green AI brings design, system architecture and AI-powered development together in one intelligent workspace. Choose your models, shape your ideas and build with greater freedom.",
+    "Research, write, code, create images and learn in one AI-powered workspace. Green AI handles model selection for you, supports Gemini and OpenAI today, and lets you bring your own models.",
 };
 
 export function HeroContent() {

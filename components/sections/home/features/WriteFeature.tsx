@@ -62,7 +62,7 @@ export function WriteFeature() {
       <Reveal delay={0.12} once={false}>
         <BlurText
           as="h3"
-          text="Write"
+          text="AI writing assistant"
           effect="drift"
           animateBy="words"
           direction="left"

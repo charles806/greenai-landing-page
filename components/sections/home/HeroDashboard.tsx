@@ -24,7 +24,8 @@ export function HeroDashboard() {
             alt="Green AI workspace: an agent chat that generated a production Go logger beside the logger.go code panel"
             width={1440}
             height={776}
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 768px) 92vw, 100vw"
             className="h-auto w-full"
           />

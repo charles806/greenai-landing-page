@@ -9,7 +9,7 @@ export function CreateImagesFeature() {
       <Reveal className="lg:order-2 lg:col-span-5" once={false}>
         <BlurText
           as="h3"
-          text="Create Images"
+          text="AI image creation"
           effect="zoom"
           animateBy="words"
           direction="bottom"

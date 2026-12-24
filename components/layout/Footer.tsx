@@ -21,8 +21,8 @@ export async function Footer() {
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <BrandLogo />
             <p className="mt-4 max-w-[28ch] text-sm leading-6 text-muted">
-              Design and system architecture workspaces with flexible AI model
-              options.
+              Research, write, code, create images and learn in one AI-powered
+              workspace.
             </p>
             <a
               href={GET_STARTED_URL}

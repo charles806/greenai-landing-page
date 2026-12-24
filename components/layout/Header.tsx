@@ -70,7 +70,9 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/"
+      ? pathname === "/"
+      : !href.includes("#") && pathname.startsWith(href);
 
   return (
     <>

@@ -11,7 +11,7 @@ export function LearnFeature() {
       <Reveal className="lg:col-span-4" once={false}>
         <BlurText
           as="h3"
-          text="Learn"
+          text="AI learning assistant"
           effect="blur"
           animateBy="words"
           direction="bottom"

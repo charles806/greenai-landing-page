@@ -9,7 +9,7 @@ export function ResearchFeature() {
       <Reveal className="lg:col-span-5" once={false}>
         <BlurText
           as="h3"
-          text="Research"
+          text="AI research assistant"
           effect="focus"
           animateBy="words"
           direction="bottom"

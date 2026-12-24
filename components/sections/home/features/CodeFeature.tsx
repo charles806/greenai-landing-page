@@ -42,7 +42,7 @@ export function CodeFeature() {
       <Reveal once={false}>
         <BlurText
           as="h3"
-          text="Code"
+          text="AI coding assistant"
           effect="tilt"
           animateBy="words"
           direction="bottom"

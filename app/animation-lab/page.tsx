@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
+
 import { AnimationPreview } from "@/components/animations/animation-preview";
+
+// Internal motion testing page; never index.
+export const metadata: Metadata = {
+  title: "Animation playground",
+  robots: { index: false, follow: false },
+};
 
 const animations = [
   {

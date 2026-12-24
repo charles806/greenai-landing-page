@@ -1,9 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LenisProvider } from "@/components/providers/lenis-provider";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  IS_INDEXABLE,
+  SITE_NAME,
+  SITE_URL,
+  verification,
+} from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 
 import "lenis/dist/lenis.css";
@@ -20,13 +28,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Green AI | Creative Intelligence",
-    template: "%s | Green AI",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Explore Green AI's design and system architecture workspaces with flexible AI model options.",
-  applicationName: "Green AI",
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  robots: IS_INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+  verification,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050807" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f7f4" },
+  ],
 };
 
 export default function RootLayout({
