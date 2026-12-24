@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
@@ -8,6 +8,9 @@ const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function ThemeToggle() {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const transitioning = useRef(false);
+
   // Dev Strict Mode remounts reset <html> attributes; re-apply before paint.
   useIsomorphicLayoutEffect(() => {
     const root = document.documentElement;
@@ -46,19 +49,69 @@ export function ThemeToggle() {
   }, []);
 
   const toggle = () => {
+    if (transitioning.current) return;
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    root.style.colorScheme = next;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Storage can be unavailable in private modes; the theme still switches.
+    const apply = () => {
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Storage can be unavailable in private modes; the theme still switches.
+      }
+    };
+
+    const button = buttonRef.current;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (
+      !button ||
+      reduceMotion ||
+      typeof document.startViewTransition !== "function"
+    ) {
+      apply();
+      return;
     }
+
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    transitioning.current = true;
+    const transition = document.startViewTransition(apply);
+    transition.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 700,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {
+        // Transition skipped (e.g. hidden tab); theme is already applied.
+      });
+    transition.finished.finally(() => {
+      transitioning.current = false;
+    });
   };
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={toggle}
       aria-label="Toggle color theme"
