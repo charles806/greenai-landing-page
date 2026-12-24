@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import logoImage from "../../public/logo.png";
 
 interface BrandLogoProps {
   className?: string;
@@ -34,7 +32,23 @@ export function BrandLogo({
       className={`inline-flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${className}`}
     >
       {/* Replace this placeholder mark with the final Green AI SVG or image. */}
-      <Image src={logoImage} alt="Logo" />
+      <svg
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+        className="h-7 w-7 shrink-0"
+      >
+        <rect width="32" height="32" rx="10" fill="var(--brand)" />
+        <path
+          d="M9 22c0-7 5.5-12.5 13-12.5h1.5V11c0 7-5.5 12.5-13 12.5H9V22Z"
+          fill="var(--brand-foreground)"
+        />
+        <path
+          d="M10.5 21.5 19.5 12.5"
+          stroke="var(--brand)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
       <span className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">
         Green<span className="text-brand-ink"> AI</span>
       </span>
